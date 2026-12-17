@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SkipDreaming: Renderless Closed-Loop Training for End-to-End Driving</title>
+    <meta name="description" content="Project page for SkipDreaming: Renderless Closed-Loop Training for End-to-End Driving.">
+    <meta name="author" content="Edoardo Palladin, Parker Ewen, Dmitriy Rivkin, Behdad Chalaki, Mario Bijelic, Felix Heide">
+    <meta name="theme-color" content="#0a1020">
+    <link rel="icon" type="image/png" sizes="256x256" href="assets/skipdreaming-emoji.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://epalladin.github.io/SkipDreamingWebsite/">
+    <meta property="og:title" content="SkipDreaming: Renderless Closed-Loop Training for End-to-End Driving">
+    <meta property="og:description" content="Project page for SkipDreaming: Renderless Closed-Loop Training for End-to-End Driving.">
+    <meta property="og:image" content="https://epalladin.github.io/SkipDreamingWebsite/assets/skipdreaming-social.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SkipDreaming project title beside a blue car in a cyan loop with a pixelated moon in a dream bubble.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="static/css/styles.css?v=navy-teaser">
+    <script src="static/js/method.js?v=3" defer></script>
+    <script src="static/js/citation.js" defer></script>
+    <script src="static/js/playlists.js?v=viewport-playback" defer></script>
+    <script src="static/js/results.js" defer></script>
+</head>
+<body>
+    <main>
+        <header class="hero">
+            <div class="wrap">
+                <h1 class="title">
+                    <span class="title-name"><img class="title-emoji" src="assets/skipdreaming-emoji.png" width="256" height="256" alt=""> <span class="title-accent">SkipDreaming:</span></span>
+                    <span class="subtitle">Renderless Closed-Loop Training for End-to-End Driving</span>
+                </h1>
+                <ul class="authors" role="list" aria-label="Authors">
+                    <li><a href="https://openreview.net/profile?id=~Edoardo_Palladin1">Edoardo Palladin</a><sup>1,2</sup></li>
+                    <li><a href="https://parkerewen.com/">Parker Ewen</a><sup>1</sup></li>
+                    <li><a href="https://scholar.google.com/citations?user=YZMnju8AAAAJ&amp;hl=en">Dmitriy Rivkin</a><sup>1</sup></li>
+                    <li><a href="https://behdadch.github.io/">Behdad Chalaki</a><sup>1</sup></li>
+                    <li><a href="https://scholar.google.com/citations?user=aJV5jRYAAAAJ&amp;hl=de">Mario Bijelic</a><sup>3,1</sup></li>
+                    <li><a href="https://www.cs.princeton.edu/~fheide/">Felix Heide</a><sup>3,1</sup></li>
+                </ul>
+                <ul class="affiliations" role="list" aria-label="Affiliations">
+                    <li><sup>1</sup> <a href="https://torc.ai/">Torc Robotics</a></li>
+                    <li><sup>2</sup> <a href="https://iol.zib.de/project/genad.html">Zuse Institute Berlin</a></li>
+                    <li><sup>3</sup> <a href="https://light.princeton.edu/">Princeton University</a></li>
+                </ul>
+                <ul class="resources" role="list" aria-label="Project resources">
+                    <li><a href="assets/paper/SkipDreaming.pdf?v=2">
+                        <i class="fas fa-file-pdf" aria-hidden="true"></i> Paper
+                    </a></li>
+                    <li><a role="link" aria-disabled="true">
+                        <i class="ai ai-arxiv" aria-hidden="true"></i> arXiv
+                    </a></li>
+                    <li><a role="link" aria-disabled="true">
+                        <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                    </a></li>
+                </ul>
+            </div>
+        </header>
+
+        <section class="teaser wrap" id="video" aria-label="Teaser video" tabindex="-1">
+            <div class="teaser-window">
+                <video width="1920" height="1110" poster="assets/video/teaser.jpg?v=teaser-headroom" controls autoplay loop muted playsinline aria-label="SkipDreaming teaser">
+                    <source src="assets/video/teaser.mp4?v=7" type="video/mp4">
+                </video>
+            </div>
+            <p class="tldr">SkipDreaming allows direct closed-loop training of an E2E model in simulation by skipping the expensive pixel-level rendering with direct synthesis of the driving model’s perceptual latents</p>
+            <ul class="stats" role="list" aria-label="Benchmark results">
+                <li class="stat">
+                    <div class="stat-score">
+                        <strong>48.3 → 52.3</strong> <span class="stat-gain"><span aria-hidden="true">↑</span> +8.3%</span>
+                    </div>
+                    <span class="stat-label">NAVSIM v2 EPDMS DrivoR</span>
+                </li>
+                <li class="stat">
+                    <div class="stat-score">
+                        <strong>47.4 → 50.8</strong> <span class="stat-gain"><span aria-hidden="true">↑</span> +7.2%</span>
+                    </div>
+                    <span class="stat-label">NAVSIM v2 EPDMS DrivoR-BEV</span>
+                </li>
+                <li class="stat">
+                    <div class="stat-score">
+                        <strong>40.1 → 42.6</strong> <span class="stat-gain"><span aria-hidden="true">↑</span> +6.2%</span>
+                    </div>
+                    <span class="stat-label">HUGSIM Realized HD-Score DrivoR</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="highlights wrap" id="highlights" aria-labelledby="highlights-title">
+            <p class="eyebrow">Overview</p>
+            <h2 class="section-title" id="highlights-title">Highlights</h2>
+            <ul class="highlight-grid" role="list">
+                <li class="highlight-card">We introduce a <strong>renderless closed-loop training framework</strong> that couples a vectorized physics simulator with a state-conditioned generator of the pretrained perceptual features,  <strong>removing image synthesis and backbone inference.</strong></li>
+                <li class="highlight-card">We develop a training pipeline that distills a privileged RL teacher into an E2E planning head through <strong>closed-loop</strong> interaction in the <strong>learned feature space</strong>, retaining the original perception encoder for deployment.</li>
+                <li class="highlight-card">We quantify feature fidelity and simulation throughput, and validate <strong>transfer to camera inputs</strong> on NAVSIM v2 and HUGSIM.</li>
+                <li class="highlight-card">We improve NAVSIM v2 EPDMS from <strong>48.3 to 52.3</strong> for DrivoR and from <strong>47.4 to 50.8</strong> for DrivoR-BEV and achieve the <strong>highest realized HUGSIM HD-Score</strong> among the compared methods (0.426), with a planned score of 0.395.</li>
+            </ul>
+        </section>
+
+        <section class="method" id="method" aria-labelledby="method-title">
+            <div class="wrap">
+                <p class="eyebrow">How it works</p>
+                <h2 class="section-title" id="method-title">Method</h2>
+                <p class="section-description">SkipDreaming methods consists of 4 main steps: perception encoder training, latent feature generator training, RL expert training and latent space closed loop student training. During inference SkipDreaming uses the perception encoder trained on the first stage paired with the planning head trained in closed loop.</p>
+                <div class="method-panel">
+                    <video id="method-video" width="1438" height="1080" poster="assets/video/method/method-overview.jpg?v=video-frames" controls muted playsinline preload="metadata" aria-label="SkipDreaming method overview" data-viewport-video>
+                        <source src="assets/video/method/method-overview.mp4?v=4" type="video/mp4">
+                    </video>
+                    <ol class="method-timeline" aria-label="Method video chapters" hidden>
+                        <li><button type="button" data-start="0" aria-controls="method-video" aria-current="true">
+                            <time datetime="PT0S">0:00</time>
+                            <span>Expert Training</span>
+                        </button></li>
+                        <li><button type="button" data-start="10" aria-controls="method-video">
+                            <time datetime="PT10S">0:10</time>
+                            <span>Perception Encoder Training</span>
+                        </button></li>
+                        <li><button type="button" data-start="22" aria-controls="method-video">
+                            <time datetime="PT22S">0:22</time>
+                            <span>Latent Feature Generator</span>
+                        </button></li>
+                        <li><button type="button" data-start="34" aria-controls="method-video">
+                            <time datetime="PT34S">0:34</time>
+                            <span>E2E CL Training</span>
+                        </button></li>
+                        <li><button type="button" data-start="46" aria-controls="method-video">
+                            <time datetime="PT46S">0:46</time>
+                            <span>Inference</span>
+                        </button></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="hugsim wrap" id="hugsim" aria-labelledby="hugsim-title" data-video-playlist>
+            <p class="eyebrow">CLOSED LOOP DRIVING VISUALIZATION</p>
+            <h2 class="section-title" id="hugsim-title">HUGSIM Results</h2>
+            <p class="section-description">Compare the base model (DrivoR) with the same model trained using SkipDreaming in photorealistic closed-loop simulation.</p>
+            <div class="hugsim-player" data-video-player>
+                <figure class="hugsim-panel" id="nuscenes-0062-drivor-panel">
+                    <figcaption class="hugsim-caption" id="nuscenes-0062-drivor-label">
+                        <span>nuScenes <span class="hugsim-difficulty">Hard</span></span>
+                        <span class="hugsim-model">Base Model (DrivoR)</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2400" height="450"
+                           aria-labelledby="nuscenes-0062-drivor-label"
+                           src="assets/video/hugsim/nuscenes-0062-drivor.mp4"
+                           poster="assets/video/hugsim/nuscenes-0062-drivor.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="hugsim-panel" id="nuscenes-0062-skipdreaming-panel">
+                    <figcaption class="hugsim-caption" id="nuscenes-0062-skipdreaming-label">
+                        <span>nuScenes <span class="hugsim-difficulty">Hard</span></span>
+                        <span class="hugsim-model">+SkipDreaming</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2400" height="450"
+                           aria-labelledby="nuscenes-0062-skipdreaming-label"
+                           src="assets/video/hugsim/nuscenes-0062-skipdreaming.mp4"
+                           poster="assets/video/hugsim/nuscenes-0062-skipdreaming.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="hugsim-panel" id="nuscenes-0064-drivor-panel">
+                    <figcaption class="hugsim-caption" id="nuscenes-0064-drivor-label">
+                        <span>nuScenes <span class="hugsim-difficulty">Hard</span></span>
+                        <span class="hugsim-model">Base Model (DrivoR)</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2400" height="450"
+                           aria-labelledby="nuscenes-0064-drivor-label"
+                           src="assets/video/hugsim/nuscenes-0064-drivor.mp4"
+                           poster="assets/video/hugsim/nuscenes-0064-drivor.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="hugsim-panel" id="nuscenes-0064-skipdreaming-panel">
+                    <figcaption class="hugsim-caption" id="nuscenes-0064-skipdreaming-label">
+                        <span>nuScenes <span class="hugsim-difficulty">Hard</span></span>
+                        <span class="hugsim-model">+SkipDreaming</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2400" height="450"
+                           aria-labelledby="nuscenes-0064-skipdreaming-label"
+                           src="assets/video/hugsim/nuscenes-0064-skipdreaming.mp4"
+                           poster="assets/video/hugsim/nuscenes-0064-skipdreaming.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="hugsim-panel" id="pandaset-095-drivor-panel">
+                    <figcaption class="hugsim-caption" id="pandaset-095-drivor-label">
+                        <span>PandaSet <span class="hugsim-difficulty">Medium</span></span>
+                        <span class="hugsim-model">Base Model (DrivoR)</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2400" height="450"
+                           aria-labelledby="pandaset-095-drivor-label"
+                           src="assets/video/hugsim/pandaset-095-drivor.mp4"
+                           poster="assets/video/hugsim/pandaset-095-drivor.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="hugsim-panel" id="pandaset-095-skipdreaming-panel">
+                    <figcaption class="hugsim-caption" id="pandaset-095-skipdreaming-label">
+                        <span>PandaSet <span class="hugsim-difficulty">Medium</span></span>
+                        <span class="hugsim-model">+SkipDreaming</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2400" height="450"
+                           aria-labelledby="pandaset-095-skipdreaming-label"
+                           src="assets/video/hugsim/pandaset-095-skipdreaming.mp4"
+                           poster="assets/video/hugsim/pandaset-095-skipdreaming.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="hugsim-panel" id="waymo-140045460035-drivor-panel">
+                    <figcaption class="hugsim-caption" id="waymo-140045460035-drivor-label">
+                        <span>Waymo <span class="hugsim-difficulty">Medium</span></span>
+                        <span class="hugsim-model">Base Model (DrivoR)</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2400" height="450"
+                           aria-labelledby="waymo-140045460035-drivor-label"
+                           src="assets/video/hugsim/waymo-140045460035-drivor.mp4"
+                           poster="assets/video/hugsim/waymo-140045460035-drivor.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="hugsim-panel" id="waymo-140045460035-skipdreaming-panel">
+                    <figcaption class="hugsim-caption" id="waymo-140045460035-skipdreaming-label">
+                        <span>Waymo <span class="hugsim-difficulty">Medium</span></span>
+                        <span class="hugsim-model">+SkipDreaming</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2400" height="450"
+                           aria-labelledby="waymo-140045460035-skipdreaming-label"
+                           src="assets/video/hugsim/waymo-140045460035-skipdreaming.mp4"
+                           poster="assets/video/hugsim/waymo-140045460035-skipdreaming.jpg?v=video-frames"></video>
+                </figure>
+            </div>
+
+            <div class="hugsim-queue" data-video-queue role="group" aria-label="HUGSIM video playlist" hidden>
+                <div class="hugsim-queue-scene" role="group" aria-labelledby="nuscenes-0062-queue-title">
+                    <h3 id="nuscenes-0062-queue-title">nuScenes</h3>
+                    <div class="hugsim-clips">
+                        <button class="hugsim-thumb" type="button" aria-controls="nuscenes-0062-drivor-panel"
+                                aria-label="nuScenes 0062, Base Model" aria-pressed="true">
+                            <img src="assets/video/hugsim/nuscenes-0062-drivor.jpg?v=video-frames" alt="" width="1200" height="224" loading="lazy">
+                            <span>Base Model</span>
+                        </button>
+                        <button class="hugsim-thumb" type="button" aria-controls="nuscenes-0062-skipdreaming-panel"
+                                aria-label="nuScenes 0062, +SkipDreaming" aria-pressed="false">
+                            <img src="assets/video/hugsim/nuscenes-0062-skipdreaming.jpg?v=video-frames" alt="" width="1200" height="224" loading="lazy">
+                            <span>+SkipDreaming</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hugsim-queue-scene" role="group" aria-labelledby="nuscenes-0064-queue-title">
+                    <h3 id="nuscenes-0064-queue-title">nuScenes</h3>
+                    <div class="hugsim-clips">
+                        <button class="hugsim-thumb" type="button" aria-controls="nuscenes-0064-drivor-panel"
+                                aria-label="nuScenes 0064, Base Model" aria-pressed="false">
+                            <img src="assets/video/hugsim/nuscenes-0064-drivor.jpg?v=video-frames" alt="" width="1200" height="224" loading="lazy">
+                            <span>Base Model</span>
+                        </button>
+                        <button class="hugsim-thumb" type="button" aria-controls="nuscenes-0064-skipdreaming-panel"
+                                aria-label="nuScenes 0064, +SkipDreaming" aria-pressed="false">
+                            <img src="assets/video/hugsim/nuscenes-0064-skipdreaming.jpg?v=video-frames" alt="" width="1200" height="224" loading="lazy">
+                            <span>+SkipDreaming</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hugsim-queue-scene" role="group" aria-labelledby="pandaset-095-queue-title">
+                    <h3 id="pandaset-095-queue-title">PandaSet</h3>
+                    <div class="hugsim-clips">
+                        <button class="hugsim-thumb" type="button" aria-controls="pandaset-095-drivor-panel"
+                                aria-label="PandaSet 095, Base Model" aria-pressed="false">
+                            <img src="assets/video/hugsim/pandaset-095-drivor.jpg?v=video-frames" alt="" width="1200" height="224" loading="lazy">
+                            <span>Base Model</span>
+                        </button>
+                        <button class="hugsim-thumb" type="button" aria-controls="pandaset-095-skipdreaming-panel"
+                                aria-label="PandaSet 095, +SkipDreaming" aria-pressed="false">
+                            <img src="assets/video/hugsim/pandaset-095-skipdreaming.jpg?v=video-frames" alt="" width="1200" height="224" loading="lazy">
+                            <span>+SkipDreaming</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hugsim-queue-scene" role="group" aria-labelledby="waymo-140045460035-queue-title">
+                    <h3 id="waymo-140045460035-queue-title">Waymo</h3>
+                    <div class="hugsim-clips">
+                        <button class="hugsim-thumb" type="button" aria-controls="waymo-140045460035-drivor-panel"
+                                aria-label="Waymo 140045460035, Base Model" aria-pressed="false">
+                            <img src="assets/video/hugsim/waymo-140045460035-drivor.jpg?v=video-frames" alt="" width="1200" height="224" loading="lazy">
+                            <span>Base Model</span>
+                        </button>
+                        <button class="hugsim-thumb" type="button" aria-controls="waymo-140045460035-skipdreaming-panel"
+                                aria-label="Waymo 140045460035, +SkipDreaming" aria-pressed="false">
+                            <img src="assets/video/hugsim/waymo-140045460035-skipdreaming.jpg?v=video-frames" alt="" width="1200" height="224" loading="lazy">
+                            <span>+SkipDreaming</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="navsim wrap" id="navsim" aria-labelledby="navsim-title" data-video-playlist>
+            <p class="eyebrow">Plan visualization</p>
+            <h2 class="section-title" id="navsim-title">NAVSIM Results</h2>
+            <p class="section-description">Compare DrivoR and DrivoR + SkipDreaming on NAVSIM v2 navhard.</p>
+
+            <div class="navsim-player" data-video-player>
+                <figure class="navsim-panel" id="navsim-01-panel">
+                    <figcaption class="navsim-caption" id="navsim-01-label">
+                        <span>Sample 01 · Collision</span>
+                        <span class="navsim-stage-label">Stage 1</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-01-label"
+                           src="assets/video/navsim/sample-01.mp4?v=2"
+                           poster="assets/video/navsim/sample-01.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-05-panel">
+                    <figcaption class="navsim-caption" id="navsim-05-label">
+                        <span>Sample 05 · Collision</span>
+                        <span class="navsim-stage-label">Stage 2</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-05-label"
+                           src="assets/video/navsim/sample-05.mp4?v=2"
+                           poster="assets/video/navsim/sample-05.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-06-panel">
+                    <figcaption class="navsim-caption" id="navsim-06-label">
+                        <span>Sample 06 · Collision</span>
+                        <span class="navsim-stage-label">Stage 2</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-06-label"
+                           src="assets/video/navsim/sample-06.mp4?v=2"
+                           poster="assets/video/navsim/sample-06.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-08-panel">
+                    <figcaption class="navsim-caption" id="navsim-08-label">
+                        <span>Sample 08 · Collision</span>
+                        <span class="navsim-stage-label">Stage 2</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-08-label"
+                           src="assets/video/navsim/sample-08.mp4?v=2"
+                           poster="assets/video/navsim/sample-08.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-11-panel">
+                    <figcaption class="navsim-caption" id="navsim-11-label">
+                        <span>Sample 11 · Collision</span>
+                        <span class="navsim-stage-label">Stage 2</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-11-label"
+                           src="assets/video/navsim/sample-11.mp4?v=2"
+                           poster="assets/video/navsim/sample-11.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-13-panel">
+                    <figcaption class="navsim-caption" id="navsim-13-label">
+                        <span>Sample 13 · Collision</span>
+                        <span class="navsim-stage-label">Stage 2</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-13-label"
+                           src="assets/video/navsim/sample-13.mp4?v=2"
+                           poster="assets/video/navsim/sample-13.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-14-panel">
+                    <figcaption class="navsim-caption" id="navsim-14-label">
+                        <span>Sample 14 · Collision</span>
+                        <span class="navsim-stage-label">Stage 2</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-14-label"
+                           src="assets/video/navsim/sample-14.mp4?v=2"
+                           poster="assets/video/navsim/sample-14.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-15-panel">
+                    <figcaption class="navsim-caption" id="navsim-15-label">
+                        <span>Sample 15 · Collision</span>
+                        <span class="navsim-stage-label">Stage 2</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-15-label"
+                           src="assets/video/navsim/sample-15.mp4?v=2"
+                           poster="assets/video/navsim/sample-15.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-17-panel">
+                    <figcaption class="navsim-caption" id="navsim-17-label">
+                        <span>Sample 17 · Off-road</span>
+                        <span class="navsim-stage-label">Stage 1</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-17-label"
+                           src="assets/video/navsim/sample-17.mp4?v=2"
+                           poster="assets/video/navsim/sample-17.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-20-panel">
+                    <figcaption class="navsim-caption" id="navsim-20-label">
+                        <span>Sample 20 · Off-road</span>
+                        <span class="navsim-stage-label">Stage 1</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-20-label"
+                           src="assets/video/navsim/sample-20.mp4?v=2"
+                           poster="assets/video/navsim/sample-20.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-21-panel">
+                    <figcaption class="navsim-caption" id="navsim-21-label">
+                        <span>Sample 21 · Off-road</span>
+                        <span class="navsim-stage-label">Stage 1</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-21-label"
+                           src="assets/video/navsim/sample-21.mp4?v=2"
+                           poster="assets/video/navsim/sample-21.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-22-panel">
+                    <figcaption class="navsim-caption" id="navsim-22-label">
+                        <span>Sample 22 · Off-road</span>
+                        <span class="navsim-stage-label">Stage 1</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-22-label"
+                           src="assets/video/navsim/sample-22.mp4?v=2"
+                           poster="assets/video/navsim/sample-22.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-24-panel">
+                    <figcaption class="navsim-caption" id="navsim-24-label">
+                        <span>Sample 24 · Off-road</span>
+                        <span class="navsim-stage-label">Stage 1</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-24-label"
+                           src="assets/video/navsim/sample-24.mp4?v=2"
+                           poster="assets/video/navsim/sample-24.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-25-panel">
+                    <figcaption class="navsim-caption" id="navsim-25-label">
+                        <span>Sample 25 · Off-road</span>
+                        <span class="navsim-stage-label">Stage 1</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-25-label"
+                           src="assets/video/navsim/sample-25.mp4?v=2"
+                           poster="assets/video/navsim/sample-25.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-26-panel">
+                    <figcaption class="navsim-caption" id="navsim-26-label">
+                        <span>Sample 26 · Off-road</span>
+                        <span class="navsim-stage-label">Stage 2</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-26-label"
+                           src="assets/video/navsim/sample-26.mp4?v=2"
+                           poster="assets/video/navsim/sample-26.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="navsim-panel" id="navsim-28-panel">
+                    <figcaption class="navsim-caption" id="navsim-28-label">
+                        <span>Sample 28 · Off-road</span>
+                        <span class="navsim-stage-label">Stage 2</span>
+                    </figcaption>
+                    <video controls muted playsinline preload="none" width="2304" height="914"
+                           aria-labelledby="navsim-28-label"
+                           src="assets/video/navsim/sample-28.mp4?v=2"
+                           poster="assets/video/navsim/sample-28.jpg?v=video-frames"></video>
+                </figure>
+            </div>
+
+            <div class="navsim-picker" data-video-queue role="group" aria-label="NAVSIM video playlist" hidden>
+                <div class="navsim-group" role="group" aria-labelledby="navsim-stage-1">
+                    <h3 id="navsim-stage-1">Stage 1 <span>Logged poses</span></h3>
+                    <div class="navsim-thumbs">
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-01-panel"
+                                aria-label="Sample 01 · Collision" aria-pressed="true">
+                            <img src="assets/video/navsim/sample-01-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>01</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-17-panel"
+                                aria-label="Sample 17 · Off-road" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-17-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>17</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-20-panel"
+                                aria-label="Sample 20 · Off-road" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-20-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>20</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-21-panel"
+                                aria-label="Sample 21 · Off-road" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-21-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>21</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-22-panel"
+                                aria-label="Sample 22 · Off-road" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-22-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>22</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-24-panel"
+                                aria-label="Sample 24 · Off-road" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-24-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>24</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-25-panel"
+                                aria-label="Sample 25 · Off-road" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-25-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>25</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="navsim-group" role="group" aria-labelledby="navsim-stage-2">
+                    <h3 id="navsim-stage-2">Stage 2 <span>Perturbed poses</span></h3>
+                    <div class="navsim-thumbs">
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-05-panel"
+                                aria-label="Sample 05 · Collision" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-05-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>05</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-06-panel"
+                                aria-label="Sample 06 · Collision" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-06-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>06</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-08-panel"
+                                aria-label="Sample 08 · Collision" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-08-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>08</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-11-panel"
+                                aria-label="Sample 11 · Collision" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-11-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>11</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-13-panel"
+                                aria-label="Sample 13 · Collision" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-13-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>13</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-14-panel"
+                                aria-label="Sample 14 · Collision" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-14-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>14</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-15-panel"
+                                aria-label="Sample 15 · Collision" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-15-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>15</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-26-panel"
+                                aria-label="Sample 26 · Off-road" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-26-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>26</span>
+                        </button>
+                        <button class="navsim-thumb" type="button" aria-controls="navsim-28-panel"
+                                aria-label="Sample 28 · Off-road" aria-pressed="false">
+                            <img src="assets/video/navsim/sample-28-camera.jpg?v=video-frames" alt="" width="302" height="169" loading="lazy">
+                            <span>28</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="simulation wrap" id="simulation" aria-labelledby="simulation-title" data-video-playlist>
+            <p class="eyebrow">RL Expert and SkipDreaming in the visualization</p>
+            <h2 class="section-title" id="simulation-title">SkipDreaming in Simulation</h2>
+            <p class="section-description">SkipDreaming driving in closed loop with latent features generated from the sim state.</p>
+            <div class="simulation-player" data-video-player>
+                <figure class="simulation-panel" id="simulation-016-panel">
+                    <figcaption class="simulation-caption" id="simulation-016-label">Intersection</figcaption>
+                    <video controls muted playsinline preload="none" width="1280" height="704"
+                           aria-labelledby="simulation-016-label" src="assets/video/simulation/scene-016.mp4?v=2"
+                           poster="assets/video/simulation/scene-016.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="simulation-panel" id="simulation-050-panel">
+                    <figcaption class="simulation-caption" id="simulation-050-label">Overtaking a stopped car</figcaption>
+                    <video controls muted playsinline preload="none" width="1280" height="704"
+                           aria-labelledby="simulation-050-label" src="assets/video/simulation/scene-050.mp4?v=2"
+                           poster="assets/video/simulation/scene-050.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="simulation-panel" id="simulation-065-panel">
+                    <figcaption class="simulation-caption" id="simulation-065-label">Highway cruising</figcaption>
+                    <video controls muted playsinline preload="none" width="1280" height="704"
+                           aria-labelledby="simulation-065-label" src="assets/video/simulation/scene-065.mp4?v=2"
+                           poster="assets/video/simulation/scene-065.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="simulation-panel" id="simulation-147-panel">
+                    <figcaption class="simulation-caption" id="simulation-147-label">Lane change</figcaption>
+                    <video controls muted playsinline preload="none" width="1280" height="704"
+                           aria-labelledby="simulation-147-label" src="assets/video/simulation/scene-147.mp4?v=2"
+                           poster="assets/video/simulation/scene-147.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="simulation-panel" id="simulation-226-panel">
+                    <figcaption class="simulation-caption" id="simulation-226-label">Red traffic light</figcaption>
+                    <video controls muted playsinline preload="none" width="1280" height="704"
+                           aria-labelledby="simulation-226-label" src="assets/video/simulation/scene-226.mp4?v=2"
+                           poster="assets/video/simulation/scene-226.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="simulation-panel" id="simulation-387-panel">
+                    <figcaption class="simulation-caption" id="simulation-387-label">Green traffic light</figcaption>
+                    <video controls muted playsinline preload="none" width="1280" height="704"
+                           aria-labelledby="simulation-387-label" src="assets/video/simulation/scene-387.mp4?v=2"
+                           poster="assets/video/simulation/scene-387.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="simulation-panel" id="simulation-434-panel">
+                    <figcaption class="simulation-caption" id="simulation-434-label">Overtaking stopped cars</figcaption>
+                    <video controls muted playsinline preload="none" width="1280" height="704"
+                           aria-labelledby="simulation-434-label" src="assets/video/simulation/scene-434.mp4?v=2"
+                           poster="assets/video/simulation/scene-434.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="simulation-panel" id="simulation-531-panel">
+                    <figcaption class="simulation-caption" id="simulation-531-label">Right turn</figcaption>
+                    <video controls muted playsinline preload="none" width="1280" height="704"
+                           aria-labelledby="simulation-531-label" src="assets/video/simulation/scene-531.mp4?v=2"
+                           poster="assets/video/simulation/scene-531.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="simulation-panel" id="simulation-533-panel">
+                    <figcaption class="simulation-caption" id="simulation-533-label">Tight left turn</figcaption>
+                    <video controls muted playsinline preload="none" width="1280" height="704"
+                           aria-labelledby="simulation-533-label" src="assets/video/simulation/scene-533.mp4?v=2"
+                           poster="assets/video/simulation/scene-533.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="simulation-panel" id="simulation-726-panel">
+                    <figcaption class="simulation-caption" id="simulation-726-label">Braking at traffic light</figcaption>
+                    <video controls muted playsinline preload="none" width="1280" height="704"
+                           aria-labelledby="simulation-726-label" src="assets/video/simulation/scene-726.mp4?v=2"
+                           poster="assets/video/simulation/scene-726.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="simulation-panel" id="simulation-937-panel">
+                    <figcaption class="simulation-caption" id="simulation-937-label">Pedestrians at an intersection</figcaption>
+                    <video controls muted playsinline preload="none" width="1280" height="704"
+                           aria-labelledby="simulation-937-label" src="assets/video/simulation/scene-937.mp4?v=2"
+                           poster="assets/video/simulation/scene-937.jpg?v=video-frames"></video>
+                </figure>
+                <figure class="simulation-panel" id="simulation-981-panel">
+                    <figcaption class="simulation-caption" id="simulation-981-label">Merging</figcaption>
+                    <video controls muted playsinline preload="none" width="1280" height="704"
+                           aria-labelledby="simulation-981-label" src="assets/video/simulation/scene-981.mp4?v=2"
+                           poster="assets/video/simulation/scene-981.jpg?v=video-frames"></video>
+                </figure>
+            </div>
+            <div class="simulation-gallery" data-video-queue role="group" aria-label="Simulation video playlist" hidden>
+                <button class="simulation-thumb" type="button" aria-controls="simulation-016-panel" aria-pressed="true">
+                    <img src="assets/video/simulation/scene-016.jpg?v=video-frames" alt="" width="480" height="264" loading="lazy">
+                    <span>Intersection</span>
+                </button>
+                <button class="simulation-thumb" type="button" aria-controls="simulation-050-panel" aria-pressed="false">
+                    <img src="assets/video/simulation/scene-050.jpg?v=video-frames" alt="" width="480" height="264" loading="lazy">
+                    <span>Overtaking a stopped car</span>
+                </button>
+                <button class="simulation-thumb" type="button" aria-controls="simulation-065-panel" aria-pressed="false">
+                    <img src="assets/video/simulation/scene-065.jpg?v=video-frames" alt="" width="480" height="264" loading="lazy">
+                    <span>Highway cruising</span>
+                </button>
+                <button class="simulation-thumb" type="button" aria-controls="simulation-147-panel" aria-pressed="false">
+                    <img src="assets/video/simulation/scene-147.jpg?v=video-frames" alt="" width="480" height="264" loading="lazy">
+                    <span>Lane change</span>
+                </button>
+                <button class="simulation-thumb" type="button" aria-controls="simulation-226-panel" aria-pressed="false">
+                    <img src="assets/video/simulation/scene-226.jpg?v=video-frames" alt="" width="480" height="264" loading="lazy">
+                    <span>Red traffic light</span>
+                </button>
+                <button class="simulation-thumb" type="button" aria-controls="simulation-387-panel" aria-pressed="false">
+                    <img src="assets/video/simulation/scene-387.jpg?v=video-frames" alt="" width="480" height="264" loading="lazy">
+                    <span>Green traffic light</span>
+                </button>
+                <button class="simulation-thumb" type="button" aria-controls="simulation-434-panel" aria-pressed="false">
+                    <img src="assets/video/simulation/scene-434.jpg?v=video-frames" alt="" width="480" height="264" loading="lazy">
+                    <span>Overtaking stopped cars</span>
+                </button>
+                <button class="simulation-thumb" type="button" aria-controls="simulation-531-panel" aria-pressed="false">
+                    <img src="assets/video/simulation/scene-531.jpg?v=video-frames" alt="" width="480" height="264" loading="lazy">
+                    <span>Right turn</span>
+                </button>
+                <button class="simulation-thumb" type="button" aria-controls="simulation-533-panel" aria-pressed="false">
+                    <img src="assets/video/simulation/scene-533.jpg?v=video-frames" alt="" width="480" height="264" loading="lazy">
+                    <span>Tight left turn</span>
+                </button>
+                <button class="simulation-thumb" type="button" aria-controls="simulation-726-panel" aria-pressed="false">
+                    <img src="assets/video/simulation/scene-726.jpg?v=video-frames" alt="" width="480" height="264" loading="lazy">
+                    <span>Braking at traffic light</span>
+                </button>
+                <button class="simulation-thumb" type="button" aria-controls="simulation-937-panel" aria-pressed="false">
+                    <img src="assets/video/simulation/scene-937.jpg?v=video-frames" alt="" width="480" height="264" loading="lazy">
+                    <span>Pedestrians at an intersection</span>
+                </button>
+                <button class="simulation-thumb" type="button" aria-controls="simulation-981-panel" aria-pressed="false">
+                    <img src="assets/video/simulation/scene-981.jpg?v=video-frames" alt="" width="480" height="264" loading="lazy">
+                    <span>Merging</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="results" id="results" aria-labelledby="results-title">
+            <div class="wrap">
+                <p class="eyebrow">Numbers</p>
+                <h2 class="section-title" id="results-title">Results</h2>
+
+                <ul class="results-legend" role="list" aria-label="Chart legend">
+                    <li><span class="results-swatch results-drivor" aria-hidden="true"></span> DrivoR / DrivoR-BEV</li>
+                    <li><span class="results-swatch results-baseline" aria-hidden="true"></span> Other baselines</li>
+                    <li><span class="results-swatch results-skipdreaming" aria-hidden="true"></span> SkipDreaming</li>
+                    <li><span class="results-gain-arrow" aria-hidden="true">↑</span> Relative gain vs. baseline</li>
+                </ul>
+
+                <div class="results-charts">
+                    <article class="results-chart" aria-labelledby="hugsim-chart-title">
+                        <div class="results-chart-heading">
+                            <div>
+                                <h3 id="hugsim-chart-title">HUGSIM HD-Score</h3>
+                                <p>official436 split</p>
+                            </div>
+                            <div class="results-metric-controls" role="group" aria-label="HUGSIM metric" hidden>
+                                <button type="button" aria-controls="hugsim-realized-plot" aria-pressed="true">Realized</button>
+                                <button type="button" aria-controls="hugsim-planned-plot" aria-pressed="false">Planned</button>
+                                <button type="button" aria-controls="hugsim-arc-length-plot" aria-pressed="false">Arc length</button>
+                            </div>
+                        </div>
+                        <div class="results-metric" id="hugsim-realized-plot">
+                            <p class="results-plot-summary">Realized HD-Score (axis starts at 0.20)</p>
+                            <div class="results-plot-scroll" role="region" aria-label="Realized HUGSIM HD-Score by method" tabindex="0">
+                                <div class="results-plot" style="--score-min: 20%; --score-span: 25; --grid-step: 20%">
+                                    <div class="results-axis" aria-hidden="true">
+                                        <span>0.45</span><span>0.40</span><span>0.35</span><span>0.30</span><span>0.25</span><span>0.20</span>
+                                    </div>
+                                    <ul class="results-columns" role="list" aria-label="Realized HUGSIM HD-Score by method" style="--columns: 7">
+                                    <li class="results-column results-drivor">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 40.1%">
+                                                <span class="results-column-value">0.401</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">DrivoR</span>
+                                    </li>
+                                    <li class="results-column results-skipdreaming">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 42.6%">
+                                                <span class="results-column-value">0.426</span>
+                                                <span class="results-relative-gain"><span aria-hidden="true">↑</span> +6.2%</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">SkipDreaming</span>
+                                    </li>
+                                    <li class="results-column results-baseline results-column-divider">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 42.0%">
+                                                <span class="results-column-value">0.420</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">ZTRS</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 39.4%">
+                                                <span class="results-column-value">0.394</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">UniAD</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 38.5%">
+                                                <span class="results-column-value">0.385</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">Gigapixel-DrivoR</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 30.6%">
+                                                <span class="results-column-value">0.306</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">LTF</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 23.3%">
+                                                <span class="results-column-value">0.233</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">VAD</span>
+                                    </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="results-metric" id="hugsim-planned-plot">
+                            <p class="results-plot-summary">Planned HD-Score (axis starts at 0.10)</p>
+                            <div class="results-plot-scroll" role="region" aria-label="Planned HUGSIM HD-Score by method" tabindex="0">
+                                <div class="results-plot" style="--score-min: 10%; --score-span: 35; --grid-step: calc(100% / 7)">
+                                    <div class="results-axis" aria-hidden="true">
+                                        <span>0.45</span><span>0.40</span><span>0.35</span><span>0.30</span><span>0.25</span><span>0.20</span><span>0.15</span><span>0.10</span>
+                                    </div>
+                                    <ul class="results-columns" role="list" aria-label="Planned HUGSIM HD-Score by method" style="--columns: 7">
+                                    <li class="results-column results-drivor">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 33.5%">
+                                                <span class="results-column-value">0.335</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">DrivoR</span>
+                                    </li>
+                                    <li class="results-column results-skipdreaming">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 39.5%">
+                                                <span class="results-column-value">0.395</span>
+                                                <span class="results-relative-gain"><span aria-hidden="true">↑</span> +17.9%</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">SkipDreaming</span>
+                                    </li>
+                                    <li class="results-column results-baseline results-column-divider">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 34.9%">
+                                                <span class="results-column-value">0.349</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">ZTRS</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 29.8%">
+                                                <span class="results-column-value">0.298</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">UniAD</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 33.5%">
+                                                <span class="results-column-value">0.335</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">Gigapixel-DrivoR</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 20.9%">
+                                                <span class="results-column-value">0.209</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">LTF</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 12.4%">
+                                                <span class="results-column-value">0.124</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">VAD</span>
+                                    </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="results-metric" id="hugsim-arc-length-plot">
+                            <p class="results-plot-summary">Arc length HD-Score (axis starts at 0.15)</p>
+                            <div class="results-plot-scroll" role="region" aria-label="Arc length HUGSIM HD-Score by method" tabindex="0">
+                                <div class="results-plot" style="--score-min: 15%; --score-span: 25; --grid-step: 20%">
+                                    <div class="results-axis" aria-hidden="true">
+                                        <span>0.40</span><span>0.35</span><span>0.30</span><span>0.25</span><span>0.20</span><span>0.15</span>
+                                    </div>
+                                    <ul class="results-columns" role="list" aria-label="Arc length HUGSIM HD-Score by method" style="--columns: 7">
+                                    <li class="results-column results-drivor">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 35.4%">
+                                                <span class="results-column-value">0.354</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">DrivoR</span>
+                                    </li>
+                                    <li class="results-column results-skipdreaming">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 38.1%">
+                                                <span class="results-column-value">0.381</span>
+                                                <span class="results-relative-gain"><span aria-hidden="true">↑</span> +7.6%</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">SkipDreaming</span>
+                                    </li>
+                                    <li class="results-column results-baseline results-column-divider">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 37.0%">
+                                                <span class="results-column-value">0.370</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">ZTRS</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 35.0%">
+                                                <span class="results-column-value">0.350</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">UniAD</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 34.1%">
+                                                <span class="results-column-value">0.341</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">Gigapixel-DrivoR</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 26.8%">
+                                                <span class="results-column-value">0.268</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">LTF</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 20.0%">
+                                                <span class="results-column-value">0.200</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">VAD</span>
+                                    </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="results-chart" aria-labelledby="navsim-chart-title">
+                        <div class="results-chart-heading">
+                            <div>
+                                <h3 id="navsim-chart-title">NAVSIM v2 EPDMS</h3>
+                                <p>navhard split (axis starts at 20)</p>
+                            </div>
+                        </div>
+                        <div class="results-metric">
+                            <div class="results-plot-scroll" role="region" aria-label="NAVSIM v2 EPDMS by method" tabindex="0">
+                                <div class="results-plot" style="--score-min: 20%; --score-span: 35; --grid-step: calc(100% / 7)">
+                                    <div class="results-axis" aria-hidden="true">
+                                        <span>55</span><span>50</span><span>45</span><span>40</span><span>35</span><span>30</span><span>25</span><span>20</span>
+                                    </div>
+                                    <ul class="results-columns" role="list" aria-label="NAVSIM v2 EPDMS by method" style="--columns: 8">
+                                    <li class="results-column results-drivor">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 48.3%">
+                                                <span class="results-column-value">48.3</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">DrivoR</span>
+                                    </li>
+                                    <li class="results-column results-skipdreaming">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 52.3%">
+                                                <span class="results-column-value">52.3</span>
+                                                <span class="results-relative-gain"><span aria-hidden="true">↑</span> +8.3%</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">SkipDreaming <small>DrivoR</small></span>
+                                    </li>
+                                    <li class="results-column results-drivor">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 47.4%">
+                                                <span class="results-column-value">47.4</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">DrivoR-BEV</span>
+                                    </li>
+                                    <li class="results-column results-skipdreaming">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 50.8%">
+                                                <span class="results-column-value">50.8</span>
+                                                <span class="results-relative-gain"><span aria-hidden="true">↑</span> +7.2%</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">SkipDreaming <small>DrivoR-BEV</small></span>
+                                    </li>
+                                    <li class="results-column results-baseline results-column-divider">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 50.1%">
+                                                <span class="results-column-value">50.1</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">Gigapixel-DrivoR</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 48.1%">
+                                                <span class="results-column-value">48.1</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">ZTRS</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 39.6%">
+                                                <span class="results-column-value">39.6</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">RAP</span>
+                                    </li>
+                                    <li class="results-column results-baseline">
+                                        <div class="results-column-area">
+                                            <div class="results-column-fill" style="--score: 25.1%">
+                                                <span class="results-column-value">25.1</span>
+                                            </div>
+                                        </div>
+                                        <span class="results-column-label">LTF</span>
+                                    </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <details class="results-details">
+                    <summary>Full result tables</summary>
+                    <div class="results-table-scroll" role="region" aria-label="HUGSIM results table" tabindex="0">
+                        <table class="results-table">
+                            <caption>HUGSIM official436 (Table 1)</caption>
+                            <colgroup><col></colgroup>
+                            <colgroup span="3"></colgroup>
+                            <colgroup span="4"></colgroup>
+                            <colgroup span="4"></colgroup>
+                            <thead>
+                                <tr>
+                                    <th scope="col" rowspan="2">Method</th>
+                                    <th scope="colgroup" colspan="3">HD-Score</th>
+                                    <th scope="colgroup" colspan="4">Realized by difficulty</th>
+                                    <th scope="colgroup" colspan="4">Realized by dataset</th>
+                                </tr>
+                                <tr>
+                                    <th scope="col">Planned</th><th scope="col">Realized</th><th scope="col">Arc length</th>
+                                    <th scope="col">Easy</th><th scope="col">Medium</th><th scope="col">Hard</th><th scope="col">Extreme</th>
+                                    <th scope="col">nuScenes</th><th scope="col">PandaSet</th><th scope="col">KITTI-360</th><th scope="col">Waymo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            <tr><th scope="row">UniAD</th><td>0.298</td><td>0.394</td><td>0.350</td><td>0.714</td><td>0.475</td><td>0.273</td><td>0.135</td><td>0.453</td><td>0.455</td><td>0.171</td><td>0.509</td></tr>
+                            <tr><th scope="row">VAD</th><td>0.124</td><td>0.233</td><td>0.200</td><td>0.438</td><td>0.215</td><td>0.186</td><td>0.143</td><td>0.301</td><td>0.290</td><td>0.091</td><td>0.258</td></tr>
+                            <tr><th scope="row">LTF</th><td>0.209</td><td>0.306</td><td>0.268</td><td>0.603</td><td>0.276</td><td>0.198</td><td>0.222</td><td>0.410</td><td>0.396</td><td>0.130</td><td>0.299</td></tr>
+                            <tr><th scope="row">TOAD</th><td>0.361</td><td>0.418</td><td>0.371</td><td>0.753</td><td>0.481</td><td>0.244</td><td>0.223</td><td>0.494</td><td>0.462</td><td>0.254</td><td>0.474</td></tr>
+                            <tr><th scope="row">GTRS</th><td>0.344</td><td>0.411</td><td>0.364</td><td>0.768</td><td>0.463</td><td>0.255</td><td>0.198</td><td>0.501</td><td>0.437</td><td>0.281</td><td>0.441</td></tr>
+                            <tr><th scope="row">ZTRS</th><td>0.349</td><td>0.420</td><td>0.370</td><td>0.769</td><td>0.453</td><td>0.295</td><td>0.214</td><td>0.486</td><td>0.458</td><td>0.320</td><td>0.425</td></tr>
+                            <tr><th scope="row">GTRS-Aug</th><td>0.289</td><td>0.361</td><td>0.317</td><td>0.732</td><td>0.355</td><td>0.216</td><td>0.218</td><td>0.442</td><td>0.427</td><td>0.238</td><td>0.347</td></tr>
+                            <tr><th scope="row">DrivoR-ECO</th><td>0.329</td><td>0.392</td><td>0.347</td><td>0.732</td><td>0.425</td><td>0.226</td><td>0.233</td><td>0.430</td><td>0.446</td><td>0.224</td><td>0.474</td></tr>
+                            <tr><th scope="row">VaVAM</th><td>0.134</td><td>0.293</td><td>0.257</td><td>0.484</td><td>0.357</td><td>0.200</td><td>0.134</td><td>0.407</td><td>0.366</td><td>0.198</td><td>0.215</td></tr>
+                            <tr><th scope="row">VaVAM-ECO</th><td>0.252</td><td>0.322</td><td>0.284</td><td>0.510</td><td>0.375</td><td>0.238</td><td>0.175</td><td>0.470</td><td>0.396</td><td>0.221</td><td>0.221</td></tr>
+                            <tr><th scope="row">DrivoR</th><td>0.335</td><td>0.401</td><td>0.354</td><td>0.735</td><td>0.433</td><td>0.246</td><td>0.236</td><td>0.434</td><td>0.458</td><td>0.253</td><td>0.460</td></tr>
+                            <tr><th scope="row">DrivoR (w/ SimScale)</th><td>0.397</td><td>0.424</td><td>0.377</td><td>0.696</td><td>0.518</td><td>0.244</td><td>0.236</td><td>0.492</td><td>0.514</td><td>0.235</td><td>0.460</td></tr>
+                            <tr><th scope="row">Gigapixel-DrivoR</th><td>0.335</td><td>0.385</td><td>0.341</td><td>0.711</td><td>0.464</td><td>0.241</td><td>0.147</td><td>0.493</td><td>0.374</td><td>0.244</td><td>0.459</td></tr>
+                            <tr class="results-ours"><th scope="row">SkipDreaming-DrivoR</th><td>0.395</td><td>0.426</td><td>0.381</td><td>0.602</td><td>0.404</td><td>0.318</td><td>0.423</td><td>0.508</td><td>0.534</td><td>0.201</td><td>0.467</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="results-note">The difficulty split has 80 Easy, 157 Medium, 96 Hard, and 103 Extreme scenes. The dataset split has 88 nuScenes, 127 PandaSet, 113 KITTI-360, and 108 Waymo scenes.</p>
+
+                    <div class="results-table-scroll" role="region" aria-label="NAVSIM v2 results table" tabindex="0">
+                        <table class="results-table navsim-results" aria-describedby="navsim-results-note navsim-metric-key">
+                            <caption>NAVSIM v2 extended navhard results (Supplemental Table 3)</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Method</th><th scope="col">SimScale data</th><th scope="col">Stage</th>
+                                    <th scope="col">NC</th><th scope="col">DAC</th><th scope="col">DDC</th><th scope="col">TLC</th><th scope="col">EP</th>
+                                    <th scope="col">TTC</th><th scope="col">LK</th><th scope="col">HC</th><th scope="col">EC</th><th scope="col">Per-stage score</th><th scope="col">EPDMS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="rowgroup" rowspan="2">LTF</th>
+                                    <td rowspan="2">No</td>
+                                    <th scope="row">S1</th><td>96.2</td><td>79.6</td><td>99.1</td><td>99.6</td><td>84.1</td><td>95.1</td><td>94.2</td><td>97.6</td><td>79.1</td><td>—</td><td rowspan="2">25.1</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">S2</th><td>77.8</td><td>70.2</td><td>84.3</td><td>98.1</td><td>85.1</td><td>75.7</td><td>45.4</td><td>95.7</td><td>76.0</td><td>—</td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr>
+                                    <th scope="rowgroup" rowspan="2">RAP</th>
+                                    <td rowspan="2">No</td>
+                                    <th scope="row">S1</th><td>97.1</td><td>94.4</td><td>98.8</td><td>99.8</td><td>83.9</td><td>96.9</td><td>94.7</td><td>96.4</td><td>66.2</td><td>—</td><td rowspan="2">39.6</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">S2</th><td>83.2</td><td>83.9</td><td>87.4</td><td>98.0</td><td>86.9</td><td>80.4</td><td>52.3</td><td>95.2</td><td>52.4</td><td>—</td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr>
+                                    <th scope="rowgroup" rowspan="2">ZTRS</th>
+                                    <td rowspan="2">No</td>
+                                    <th scope="row">S1</th><td>98.9</td><td>97.6</td><td>100.0</td><td>100.0</td><td>66.7</td><td>98.9</td><td>96.2</td><td>96.7</td><td>44.0</td><td>—</td><td rowspan="2">48.1</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">S2</th><td>91.1</td><td>90.4</td><td>95.8</td><td>99.0</td><td>63.6</td><td>89.8</td><td>60.4</td><td>97.6</td><td>66.1</td><td>—</td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr>
+                                    <th scope="rowgroup" rowspan="2">GuideFlow</th>
+                                    <td rowspan="2">No</td>
+                                    <th scope="row">S1</th><td>99.6</td><td>98.0</td><td>99.4</td><td>99.3</td><td>79.7</td><td>99.3</td><td>94.9</td><td>97.1</td><td>58.2</td><td>—</td><td rowspan="2">51.5</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">S2</th><td>91.4</td><td>89.5</td><td>95.2</td><td>98.9</td><td>77.5</td><td>89.6</td><td>52.6</td><td>93.6</td><td>51.0</td><td>—</td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr>
+                                    <th scope="rowgroup" rowspan="2">SimScale</th>
+                                    <td rowspan="2">Yes</td>
+                                    <th scope="row">S1</th><td>99.6</td><td>99.1</td><td>99.9</td><td>100.0</td><td>69.6</td><td>99.6</td><td>95.8</td><td>95.6</td><td>28.4</td><td>—</td><td rowspan="2">53.2</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">S2</th><td>94.5</td><td>94.2</td><td>95.8</td><td>99.2</td><td>75.8</td><td>92.8</td><td>60.1</td><td>96.1</td><td>43.2</td><td>—</td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr>
+                                    <th scope="rowgroup" rowspan="2">DrivoR</th>
+                                    <td rowspan="2">No</td>
+                                    <th scope="row">S1</th><td>98.8</td><td>95.1</td><td>98.9</td><td>100.0</td><td>72.6</td><td>98.7</td><td>94.0</td><td>97.6</td><td>73.3</td><td>80.9</td><td rowspan="2">48.3</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">S2</th><td>90.2</td><td>88.4</td><td>91.9</td><td>98.6</td><td>70.0</td><td>88.0</td><td>50.1</td><td>98.5</td><td>76.2</td><td>59.4</td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr>
+                                    <th scope="rowgroup" rowspan="2">DrivoR (w/ SimScale)</th>
+                                    <td rowspan="2">Yes</td>
+                                    <th scope="row">S1</th><td>99.1</td><td>98.2</td><td>99.3</td><td>99.8</td><td>75.4</td><td>98.7</td><td>94.9</td><td>97.6</td><td>70.2</td><td>84.2</td><td rowspan="2">54.7</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">S2</th><td>92.3</td><td>91.6</td><td>97.3</td><td>99.1</td><td>75.7</td><td>90.6</td><td>56.1</td><td>98.4</td><td>44.7</td><td>64.6</td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr>
+                                    <th scope="rowgroup" rowspan="2">Gigapixel-DrivoR</th>
+                                    <td rowspan="2">No</td>
+                                    <th scope="row">S1</th><td>99.4</td><td>95.8</td><td>99.4</td><td>99.8</td><td>68.1</td><td>99.6</td><td>91.8</td><td>97.6</td><td>49.8</td><td>77.8</td><td rowspan="2">50.1</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">S2</th><td>93.7</td><td>92.9</td><td>96.0</td><td>98.9</td><td>62.6</td><td>90.7</td><td>60.2</td><td>98.2</td><td>58.8</td><td>63.5</td>
+                                </tr>
+                            </tbody>
+                            <tbody class="results-ours">
+                                <tr>
+                                    <th scope="rowgroup" rowspan="2">SkipDreaming-DrivoR</th>
+                                    <td rowspan="2">No</td>
+                                    <th scope="row">S1</th><td>98.9</td><td>98.2</td><td>100.0</td><td>100.0</td><td>65.4</td><td>99.1</td><td>95.3</td><td>97.3</td><td>44.9</td><td>79.1</td><td rowspan="2">52.3</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">S2</th><td>93.9</td><td>94.0</td><td>95.9</td><td>99.4</td><td>65.8</td><td>92.6</td><td>62.5</td><td>97.1</td><td>56.8</td><td>65.9</td>
+                                </tr>
+                            </tbody>
+                            <tbody>
+                                <tr>
+                                    <th scope="rowgroup" rowspan="2">DrivoR-BEV</th>
+                                    <td rowspan="2">No</td>
+                                    <th scope="row">S1</th><td>98.9</td><td>96.2</td><td>99.6</td><td>99.8</td><td>73.8</td><td>98.7</td><td>94.4</td><td>97.6</td><td>59.1</td><td>80.9</td><td rowspan="2">47.4</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">S2</th><td>89.8</td><td>87.6</td><td>94.4</td><td>99.0</td><td>66.8</td><td>88.2</td><td>54.9</td><td>99.2</td><td>67.7</td><td>58.6</td>
+                                </tr>
+                            </tbody>
+                            <tbody class="results-ours">
+                                <tr>
+                                    <th scope="rowgroup" rowspan="2">SkipDreaming-DrivoR-BEV</th>
+                                    <td rowspan="2">No</td>
+                                    <th scope="row">S1</th><td>98.9</td><td>94.9</td><td>99.8</td><td>100.0</td><td>67.8</td><td>99.3</td><td>93.8</td><td>97.6</td><td>29.8</td><td>74.8</td><td rowspan="2">50.8</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">S2</th><td>95.7</td><td>94.6</td><td>95.9</td><td>98.9</td><td>66.9</td><td>94.1</td><td>60.2</td><td>96.8</td><td>53.8</td><td>67.4</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="results-note" id="navsim-results-note">S1 evaluates planning from logged ego poses. S2 uses synthetic observations from perturbed poses to assess recovery. EPDMS combines both stages. A dash indicates a score the supplement did not report.</p>
+                    <p class="results-note" id="navsim-metric-key">NC = no-at-fault collisions, DAC = drivable-area compliance, DDC = driving-direction compliance, TLC = traffic-light compliance, EP = ego progress, TTC = time to collision, LK = lane keeping, HC = history comfort, EC = extended comfort.</p>
+                </details>
+
+            </div>
+        </section>
+
+        <section class="citation wrap" id="citation" aria-labelledby="citation-title">
+            <p class="eyebrow">Citation</p>
+            <h2 class="section-title" id="citation-title">BibTeX</h2>
+            <div class="citation-card">
+                <div class="citation-actions">
+                    <span class="citation-status" role="status"></span>
+                    <button class="citation-copy" type="button" hidden>
+                        <i class="far fa-copy" aria-hidden="true"></i> Copy BibTeX
+                    </button>
+                </div>
+                <pre><code id="citation-bibtex">@article{palladin-skipdreaming,
+  title  = {{SkipDreaming}: Renderless Closed-Loop Training for {End-to-End} Driving},
+  author = {Palladin, Edoardo and Ewen, Parker and Rivkin, Dmitriy and
+            Chalaki, Behdad and Bijelic, Mario and Heide, Felix},
+  journal = {arXiv preprint},
+  eprint  = {}
+}</code></pre>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <a href="https://torc.ai/" target="_blank" rel="noopener">
+            <img class="footer-logo" src="assets/Torc_logo_White.png" width="3250" height="909" alt="Torc">
+        </a>
+    </footer>
+</body>
+</html>
